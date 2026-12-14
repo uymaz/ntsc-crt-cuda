@@ -1,0 +1,50 @@
+{
+  "version": 6,
+  "configurePresets": [
+    {
+      "name": "macos-cpu",
+      "displayName": "macOS CPU (Clang + Ninja Release)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/macos-cpu",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_CXX_COMPILER": "/Library/Developer/CommandLineTools/usr/bin/clang++",
+        "CMAKE_OSX_SYSROOT": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "NTSC_CRT_ENABLE_CUDA": "OFF"
+      }
+    },
+    {
+      "name": "windows-cuda",
+      "displayName": "Windows CUDA (Ninja + MSVC/NVCC Release)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/windows-cuda",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "NTSC_CRT_ENABLE_CUDA": "ON",
+        "CMAKE_CUDA_ARCHITECTURES": "native"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "macos-cpu",
+      "configurePreset": "macos-cpu"
+    },
+    {
+      "name": "windows-cuda",
+      "configurePreset": "windows-cuda"
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "macos-cpu",
+      "configurePreset": "macos-cpu",
+      "output": { "outputOnFailure": true }
+    },
+    {
+      "name": "windows-cuda",
+      "configurePreset": "windows-cuda",
+      "output": { "outputOnFailure": true }
+    }
+  ]
+}

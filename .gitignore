@@ -1,0 +1,10 @@
+build/
+out/
+output/
+*.bmp
+*.ppm
+*.user
+*.suo
+*.sln
+*.vcxproj*
+.DS_Store
