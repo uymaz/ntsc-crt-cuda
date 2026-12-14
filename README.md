@@ -46,3 +46,7 @@ Nsight Compute comparison between Naive Global and Shared-Memory Tiled kernels:
 ```powershell
 ncu --set full --kernel-name-base demangled -k "regex:(decode_ntsc|halation)_(naive|shared)" -o ntsc_crt_profile .\build\ntsc_crt_bench.exe --frames 4 --width 1920 --height 1080
 ```
+
+---
+
+clean-room 2C02 composite signal model with synthetic test cards; not affiliated with Nintendo. MIT licensed.
